@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reçu de paiement — Infinity Digital Hub</title>
+
+<!--
+  ============================================================
+  INFINITY DIGITAL HUB — REÇU DE PAIEMENT
+  ============================================================
+
+  1) CE QUE VOUS POUVEZ MODIFIER FACILEMENT
+     Tout est dans le bloc "INFOS" en bas de ce fichier (cherchez le mot INFOS).
+     Changez le texte entre les guillemets, enregistrez, rouvrez la page.
+
+  2) REMPLIR LE REÇU PAR UN LIEN (pratique pour chaque client)
+     Vous pouvez envoyer un lien qui remplit tout automatiquement :
+     confirmation-paiement.html?ref=IDH-4821&montant=28000&service=Abonnement%20streaming&numero=6XX...835&operateur=Orange%20Money&client=Jean%20M.
+
+     Les noms utilisables : ref, montant, service, numero, operateur, client, date
+
+  3) VOTRE LOGO
+     Remplacez le texte du logo (le "∞") par une image :
+     <img src="logo.png" alt="Infinity Digital Hub" style="height:28px">
+
+  4) VOTRE NUMÉRO WHATSAPP
+     Cherchez "237600000000" et mettez votre numéro (indicatif pays sans le +).
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --encre:      #0E1626;   /* fond, bleu nuit */
+    --encre-clair:#1B2740;
+    --papier:     #F5F6F4;   /* le reçu */
+    --violet:     #4B31D6;   /* couleur de marque */
+    --valide:     #0B7A54;   /* tampon payé */
+    --gris:       #6B7280;
+    --trait:      #D6D8D4;
+
+    --display: 'Archivo', system-ui, -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background: var(--encre);
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, var(--encre-clair) 0%, transparent 60%);
+    font-family: var(--display);
+    color: var(--papier);
+    min-height:100vh;
+    padding: 28px 18px 44px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Bandeau marque ---------- */
+  .marque{
+    display:flex; align-items:center; gap:10px;
+    letter-spacing:.16em; text-transform:uppercase;
+    font-size:11px; font-weight:700; color:#9AA6BF;
+  }
+  .marque .sigle{
+    width:26px; height:26px; border-radius:8px;
+    background: var(--violet);
+    color:#fff; display:grid; place-items:center;
+    font-size:15px; letter-spacing:0;
+  }
+
+  /* ---------- Le reçu ---------- */
+  .recu{
+    width:100%; max-width:430px;
+    background: var(--papier);
+    color: var(--encre);
+    border-radius:14px;
+    padding:28px 24px 24px;
+    position:relative;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    /* les deux encoches sur les côtés, à hauteur de la perforation */
+    --encoche: 11px;
+    --dechirure: calc(100% - 108px);
+    -webkit-mask-image:
+      radial-gradient(var(--encoche) at 0 var(--dechirure), transparent 99%, #000 100%),
+      radial-gradient(var(--encoche) at 100% var(--dechirure), transparent 99%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(var(--encoche) at 0 var(--dechirure), transparent 99%, #000 100%),
+      radial-gradient(var(--encoche) at 100% var(--dechirure), transparent 99%, #000 100%);
+    mask-composite: intersect;
+    animation: monte .5s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes monte{ from{ opacity:0; transform:translateY(14px);} }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--violet); font-weight:600;
+  }
+
+  .montant{
+    font-size: clamp(40px, 13vw, 54px);
+    font-weight:800; letter-spacing:-.03em;
+    line-height:1; margin-top:10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .montant .devise{ font-size:.42em; letter-spacing:.02em; margin-left:6px; color:var(--gris); }
+
+  .sous-montant{
+    font-family: var(--mono); font-size:12.5px; color:var(--gris);
+    margin-top:9px;
+  }
+
+  /* ---------- Lignes de détail ---------- */
+  .details{ margin-top:22px; border-top:1px solid var(--trait); padding-top:6px; }
+  .ligne{
+    display:flex; align-items:flex-end; gap:8px;
+    padding:11px 0;
+  }
+  .ligne .lab{
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--gris); font-weight:500; white-space:nowrap;
+  }
+  .ligne .fil{ flex:1; border-bottom:1px dotted var(--trait); transform:translateY(-4px); }
+  .ligne .val{
+    font-family: var(--mono); font-size:13.5px; font-weight:600;
+    text-align:right; word-break:break-word;
+  }
+  .ligne .val.statut{ color: var(--valide); }
+
+  /* ---------- Tampon ---------- */
+  .tampon{
+    position:absolute; right:16px; bottom:132px;
+    border:2.5px solid var(--valide); border-radius:8px;
+    padding:7px 13px 6px; text-align:center;
+    color:var(--valide); opacity:.82;
+    transform:rotate(-9deg);
+    animation: tampon .45s .35s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  .tampon b{ display:block; font-size:20px; font-weight:800; letter-spacing:.06em; line-height:1; }
+  .tampon span{ display:block; font-family:var(--mono); font-size:8.5px; letter-spacing:.1em; margin-top:3px; }
+  @keyframes tampon{ from{ opacity:0; transform:rotate(-24deg) scale(1.7);} }
+
+  /* ---------- Perforation + pied ---------- */
+  .perfo{
+    margin:26px -24px 0;
+    border-top:1.5px dashed var(--trait);
+  }
+  .pied{ padding-top:18px; }
+  .pied p{
+    font-family:var(--mono); font-size:11.5px; line-height:1.6; color:var(--gris);
+  }
+  .whatsapp{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:14px; padding:13px;
+    background: var(--encre); color: var(--papier);
+    border-radius:9px; text-decoration:none;
+    font-size:14px; font-weight:700; letter-spacing:.01em;
+  }
+  .whatsapp:active{ transform:scale(.98); }
+
+  /* ---------- Bouton imprimer ---------- */
+  .imprimer{
+    background:none; border:1px solid rgba(255,255,255,.25);
+    color:#9AA6BF; font-family:var(--mono); font-size:12px;
+    letter-spacing:.08em; text-transform:uppercase;
+    padding:12px 20px; border-radius:8px; cursor:pointer;
+  }
+  .imprimer:hover{ border-color:rgba(255,255,255,.5); color:var(--papier); }
+  :focus-visible{ outline:2px solid var(--violet); outline-offset:3px; }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .marque, .imprimer{ display:none; }
+    .recu{ box-shadow:none; max-width:none; animation:none; }
+    .tampon{ animation:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="marque">
+    <span class="sigle">∞</span>
+    Infinity Digital Hub
+  </div>
+
+  <main class="recu">
+    <div class="eyebrow">Reçu de paiement</div>
+
+    <div class="montant"><span id="v-montant">28 000</span><span class="devise">FCFA</span></div>
+    <div class="sous-montant">Payé le <span id="v-date">—</span> · <span id="v-operateur">Orange Money</span></div>
+
+    <div class="details">
+      <div class="ligne">
+        <span class="lab">Référence</span><span class="fil"></span>
+        <span class="val" id="v-ref">IDH-4821</span>
+      </div>
+      <div class="ligne">
+        <span class="lab">Service</span><span class="fil"></span>
+        <span class="val" id="v-service">Abonnement streaming</span>
+      </div>
+      <div class="ligne">
+        <span class="lab">Client</span><span class="fil"></span>
+        <span class="val" id="v-client">—</span>
+      </div>
+      <div class="ligne">
+        <span class="lab">Numéro payeur</span><span class="fil"></span>
+        <span class="val" id="v-numero">6XX••••35</span>
+      </div>
+      <div class="ligne">
+        <span class="lab">Statut</span><span class="fil"></span>
+        <span class="val statut">Payé</span>
+      </div>
+    </div>
+
+    <div class="tampon" aria-hidden="true">
+      <b>PAYÉ</b>
+      <span>INFINITY DIGITAL HUB</span>
+    </div>
+
+    <div class="perfo"></div>
+
+    <div class="pied">
+      <p>Gardez ce reçu. La référence ci-dessus est demandée pour toute question sur votre commande.</p>
+      <a class="whatsapp" href="https://wa.me/237693003158">Écrire au support</a>
+    </div>
+  </main>
+
+  <button class="imprimer" onclick="window.print()">Enregistrer en PDF</button>
+
+<script>
+/* ============ INFOS ============
+   Valeurs affichées si le lien ne contient rien.
+   Modifiez le texte entre les guillemets.                     */
+const INFOS = {
+  ref:        "IDH-4821",
+  montant:    "28000",
+  service:    "Abonnement streaming",
+  client:     "",                    // laissez vide si vous ne le mettez pas
+  numero:     "6XX••••35",
+  operateur:  "Orange Money",
+  date:       ""                     // vide = date du jour
+};
+/* ============================== */
+
+const url = new URLSearchParams(location.search);
+const lire = (cle) => url.get(cle) || INFOS[cle];
+
+// espace tous les 3 chiffres : 28000 -> 28 000
+const montant = String(lire("montant")).replace(/\D/g, "");
+document.getElementById("v-montant").textContent =
+  montant.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+document.getElementById("v-ref").textContent       = lire("ref");
+document.getElementById("v-service").textContent   = lire("service");
+document.getElementById("v-numero").textContent    = lire("numero");
+document.getElementById("v-operateur").textContent = lire("operateur");
+
+const client = lire("client");
+if (client) {
+  document.getElementById("v-client").textContent = client;
+} else {
+  document.getElementById("v-client").closest(".ligne").remove();
+}
+
+const date = lire("date");
+document.getElementById("v-date").textContent = date ||
+  new Date().toLocaleDateString("fr-FR", { day:"2-digit", month:"long", year:"numeric" });
+</script>
+</body>
+</html>

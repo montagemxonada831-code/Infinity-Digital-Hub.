@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity Digital Hub — Tout le numérique à petit prix</title>
+<meta name="description" content="Abonnements streaming, recharges de jeux, visibilité réseaux sociaux, publicité et services graphiques. Paiement Orange Money et MTN MoMo au Cameroun.">
+<meta name="theme-color" content="#0E1626">
+
+<!--
+  ════════════════════════════════════════════════════════════
+  INFINITY DIGITAL HUB — SITE PRINCIPAL
+  ════════════════════════════════════════════════════════════
+  TOUT SE MODIFIE TOUT EN BAS DU FICHIER,
+  dans le bloc qui commence par :  const CONFIG = {
+  (numéro WhatsApp, comptes Mobile Money, catégories, prix)
+  ════════════════════════════════════════════════════════════
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --encre:#0E1626;
+    --encre-clair:#1B2740;
+    --papier:#F5F6F4;
+    --violet:#4B31D6;
+    --violet-clair:#6E58F0;
+    --valide:#0B7A54;
+    --gris:#6B7280;
+    --gris-nuit:#9AA6BF;
+    --trait:#D6D8D4;
+    --display:'Archivo',system-ui,-apple-system,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+    --max:960px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--encre);color:var(--papier);font-family:var(--display);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--violet-clair);outline-offset:3px;border-radius:4px}
+  .eyebrow{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--violet-clair)}
+
+  /* ---------- Entête ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(14,22,38,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .marque{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .sigle{width:28px;height:28px;border-radius:9px;background:var(--violet);display:grid;place-items:center;font-size:16px;flex:none}
+  .marque small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gris-nuit);font-weight:400;text-transform:uppercase}
+  .bar a.lien{font-size:13px;font-weight:600;text-decoration:none;color:var(--gris-nuit)}
+  .bar a.lien:hover{color:var(--papier)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:58px 0 48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hero h1{font-size:clamp(33px,8.2vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.03;margin:16px 0 18px;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--violet-clair)}
+  .hero p{font-size:16.5px;color:var(--gris-nuit);max-width:46ch}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.05em;border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:7px 13px;color:var(--gris-nuit)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--violet);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:10px;border:none;cursor:pointer;font-family:var(--display);transition:background .15s}
+  .btn:hover{background:var(--violet-clair)}
+  .btn:active{transform:scale(.985)}
+  .btn.plein{width:100%}
+  .btn.vert{background:var(--valide)}
+  .btn.vert:hover{background:#0d9268}
+  .hero .btn{margin-top:30px}
+
+  section{padding:52px 0}
+  .titre{font-size:clamp(24px,6vw,32px);font-weight:800;letter-spacing:-.025em;margin:12px 0 8px}
+  .intro{color:var(--gris-nuit);font-size:15px;max-width:54ch;margin-bottom:24px}
+
+  /* ---------- Recherche ---------- */
+  .recherche{position:relative;margin-bottom:18px}
+  .recherche input{
+    width:100%;font-family:var(--display);font-size:15px;
+    background:var(--encre-clair);color:var(--papier);
+    border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:14px 16px;
+  }
+  .recherche input:focus{border-color:var(--violet-clair);outline:none}
+  ::placeholder{color:#5C6884}
+  .compteur{font-family:var(--mono);font-size:11px;color:var(--gris-nuit);margin-bottom:14px;letter-spacing:.05em}
+
+  /* ---------- Catalogue en accordéon ---------- */
+  .famille{background:var(--papier);color:var(--encre);border-radius:13px;margin-bottom:11px;overflow:hidden}
+  .famille > summary{
+    list-style:none;cursor:pointer;padding:17px 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .famille > summary::-webkit-details-marker{display:none}
+  .famille .ic{width:32px;height:32px;border-radius:9px;background:rgba(75,49,214,.1);display:grid;place-items:center;font-size:16px;flex:none}
+  .famille .nom-f{font-size:15.5px;font-weight:800;letter-spacing:-.015em}
+  .famille .quoi{font-size:11.5px;color:var(--gris);margin-top:1px}
+  .famille .chev{margin-left:auto;color:var(--violet);font-size:19px;line-height:1;flex:none}
+  .famille[open] .chev{transform:rotate(45deg)}
+  .corps{padding:0 18px 8px}
+  .groupe{padding-top:8px}
+  .groupe h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--violet);font-weight:600;padding:12px 0 4px;
+  }
+  .offre{
+    display:flex;align-items:flex-end;gap:8px;width:100%;
+    padding:11px 0;border-top:1px solid var(--trait);
+    background:none;border-left:none;border-right:none;border-bottom:none;
+    font-family:var(--display);color:var(--encre);text-align:left;cursor:pointer;
+  }
+  .offre:hover .nom{color:var(--violet)}
+  .offre .nom{font-size:13.5px;font-weight:600}
+  .offre .fil{flex:1;border-bottom:1px dotted var(--trait);transform:translateY(-4px)}
+  .offre .prix{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .offre .prix.devis{color:var(--gris);font-weight:500}
+  .vide{padding:26px 4px;color:var(--gris-nuit);font-size:14px;text-align:center}
+
+  /* ---------- Commande ---------- */
+  .commande{background:var(--encre-clair);border-radius:18px;padding:24px 20px}
+  .etape{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-clair);margin-bottom:12px;display:block}
+  label.champ{display:block;margin-bottom:17px}
+  label.champ .lab{display:block;font-size:12.5px;font-weight:600;color:var(--gris-nuit);margin-bottom:7px}
+  select,input,textarea{width:100%;font-family:var(--display);font-size:15px;background:var(--encre);color:var(--papier);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:13px 14px}
+  select:focus,input:focus,textarea:focus{border-color:var(--violet-clair);outline:none}
+  textarea{resize:vertical;min-height:70px}
+  .qte{display:flex;max-width:170px}
+  .qte button{width:44px;height:46px;font-size:20px;font-weight:600;background:var(--encre);color:var(--papier);border:1px solid rgba(255,255,255,.16);cursor:pointer}
+  .qte button:first-child{border-radius:9px 0 0 9px}
+  .qte button:last-child{border-radius:0 9px 9px 0}
+  .qte input{border-radius:0;text-align:center;border-left:none;border-right:none;font-family:var(--mono);font-weight:600}
+
+  /* ---------- Ticket ---------- */
+  .ticket{
+    background:var(--papier);color:var(--encre);border-radius:14px;padding:22px 20px;margin-top:24px;
+    --e:10px;
+    -webkit-mask-image:radial-gradient(var(--e) at 0 calc(100% - 92px),transparent 99%,#000 100%),radial-gradient(var(--e) at 100% calc(100% - 92px),transparent 99%,#000 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:radial-gradient(var(--e) at 0 calc(100% - 92px),transparent 99%,#000 100%),radial-gradient(var(--e) at 100% calc(100% - 92px),transparent 99%,#000 100%);
+    mask-composite:intersect;
+  }
+  .ticket .ent{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:600}
+  .ticket .ligne{display:flex;align-items:flex-end;gap:8px;padding:10px 0}
+  .ticket .lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+  .ticket .fil{flex:1;border-bottom:1px dotted var(--trait);transform:translateY(-4px)}
+  .ticket .val{font-family:var(--mono);font-size:12.5px;font-weight:600;text-align:right}
+  .ticket .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--trait);margin-top:8px;padding-top:16px;gap:12px}
+  .ticket .total .m{font-size:29px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+  .ticket .total .m span{font-size:.45em;color:var(--gris);margin-left:5px}
+  .ticket .total .m.petit{font-size:19px}
+  .ticket .perf{margin:18px -20px 0;border-top:1.5px dashed var(--trait)}
+  .ticket .pied-t{padding-top:16px}
+
+  /* ---------- Paiement ---------- */
+  .payer{display:grid;gap:14px}
+  @media(min-width:720px){.payer{grid-template-columns:1fr 1fr}}
+  .op{border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:20px}
+  .op h4{font-size:15px;font-weight:800;margin-bottom:2px}
+  .op .num{font-family:var(--mono);font-size:19px;font-weight:600;margin:12px 0 4px;color:var(--violet-clair)}
+  .op .titulaire{font-family:var(--mono);font-size:11.5px;color:var(--gris-nuit)}
+  .op .code{font-size:12.5px;color:var(--gris-nuit);margin-top:12px;line-height:1.65}
+  .op .code b{color:var(--papier);font-family:var(--mono)}
+  .copier{margin-top:14px;background:none;border:1px solid rgba(255,255,255,.2);color:var(--gris-nuit);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:7px;cursor:pointer}
+  .copier:hover{color:var(--papier);border-color:rgba(255,255,255,.45)}
+  .avis{display:flex;gap:12px;background:rgba(75,49,214,.12);border:1px solid rgba(110,88,240,.3);border-radius:12px;padding:16px;margin-top:22px;font-size:13.5px;color:#C6CCDD;line-height:1.6}
+  .avis b{color:var(--papier)}
+
+  /* ---------- Conditions ---------- */
+  .regles{list-style:none;margin-top:8px}
+  .regles li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:#C6CCDD;line-height:1.55}
+  .regles li::before{content:"—";color:var(--violet-clair);flex:none}
+
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:32px 0 46px;font-size:13px;color:var(--gris-nuit)}
+  footer .fl{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--papier)}
+  .flottant{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--valide);color:#fff;text-decoration:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="marque">
+      <span class="sigle">∞</span>
+      <span>Infinity Digital Hub<small>Tout le numérique à petit prix</small></span>
+    </div>
+    <a class="lien" href="#commander">Commander</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">Cameroun · Paiement Mobile Money</span>
+    <h1>Abonnements, recharges et <em>visibilité</em>, à portée de MoMo.</h1>
+    <p>Streaming, jeux, réseaux sociaux, publicité, graphisme. Vous choisissez, vous payez depuis votre téléphone, on livre.</p>
+    <div class="badges">
+      <span class="badge">Orange Money</span>
+      <span class="badge">MTN MoMo</span>
+      <span class="badge">Suivi WhatsApp</span>
+      <span class="badge">Reçu numéroté</span>
+    </div>
+    <a class="btn" href="#services">Voir le catalogue</a>
+  </div>
+
+  <!-- CATALOGUE -->
+  <section id="services">
+    <span class="eyebrow">Catalogue</span>
+    <h2 class="titre">Nos services et tarifs</h2>
+    <p class="intro">Tapez ce que vous cherchez, ou dépliez une catégorie. Touchez un tarif pour le charger dans le formulaire de commande.</p>
+
+    <div class="recherche">
+      <input type="search" id="q" placeholder="Chercher : netflix, tiktok, diamants, logo…" autocomplete="off">
+    </div>
+    <div class="compteur" id="compteur"></div>
+    <div id="catalogue"></div>
+  </section>
+
+  <!-- COMMANDE -->
+  <section id="commander">
+    <span class="eyebrow">Commande</span>
+    <h2 class="titre">Composez votre commande</h2>
+    <p class="intro">Remplissez, payez, puis envoyez. Votre commande nous arrive complète sur WhatsApp.</p>
+
+    <div class="commande">
+      <span class="etape">Étape 1 — votre service</span>
+
+      <label class="champ">
+        <span class="lab">Catégorie</span>
+        <select id="f-famille"></select>
+      </label>
+
+      <label class="champ">
+        <span class="lab">Offre</span>
+        <select id="f-offre"></select>
+      </label>
+
+      <label class="champ">
+        <span class="lab">Quantité</span>
+        <div class="qte">
+          <button type="button" id="moins" aria-label="Diminuer">−</button>
+          <input type="number" id="f-qte" value="1" min="1" inputmode="numeric">
+          <button type="button" id="plus" aria-label="Augmenter">+</button>
+        </div>
+      </label>
+
+      <label class="champ">
+        <span class="lab">Précisions — lien de la publication, identifiant de jeu, e-mail du compte…</span>
+        <textarea id="f-details" placeholder="Ex. : ID Free Fire 123456789"></textarea>
+      </label>
+
+      <span class="etape" style="margin-top:24px">Étape 2 — vos coordonnées</span>
+
+      <label class="champ">
+        <span class="lab">Votre nom</span>
+        <input type="text" id="f-nom" placeholder="Nom et prénom">
+      </label>
+
+      <label class="champ" style="margin-bottom:0">
+        <span class="lab">Votre numéro WhatsApp</span>
+        <input type="tel" id="f-tel" placeholder="6XX XX XX XX" inputmode="tel">
+      </label>
+
+      <div class="ticket">
+        <div class="ent">Récapitulatif</div>
+        <div class="ligne"><span class="lab">Catégorie</span><span class="fil"></span><span class="val" id="t-famille">—</span></div>
+        <div class="ligne"><span class="lab">Offre</span><span class="fil"></span><span class="val" id="t-offre">—</span></div>
+        <div class="ligne"><span class="lab">Quantité</span><span class="fil"></span><span class="val" id="t-qte">1</span></div>
+        <div class="ligne"><span class="lab">Client</span><span class="fil"></span><span class="val" id="t-nom">—</span></div>
+        <div class="total">
+          <span class="lab" style="font-size:11px">À payer</span>
+          <span class="m" id="t-bloc-total"><span id="t-total">0</span><span>FCFA</span></span>
+        </div>
+        <div class="perf"></div>
+        <div class="pied-t">
+          <a class="btn plein vert" id="envoyer" href="#" target="_blank" rel="noopener">Payer puis envoyer sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIEMENT -->
+  <section id="paiement">
+    <span class="eyebrow">Étape 3</span>
+    <h2 class="titre">Comment payer</h2>
+    <p class="intro">Envoyez le montant exact sur l'un de ces comptes, puis envoyez votre commande sur WhatsApp avec le SMS de confirmation de l'opérateur.</p>
+    <div class="payer" id="operateurs"></div>
+    <div class="avis">
+      <div><b>Important.</b> Votre commande démarre après vérification du paiement de notre côté. Vous recevez ensuite votre reçu numéroté sur WhatsApp. Ne payez sur aucun autre numéro que ceux affichés ici.</div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS -->
+  <section id="conditions">
+    <span class="eyebrow">À lire avant de commander</span>
+    <h2 class="titre">Conditions générales</h2>
+    <ul class="regles" id="regles"></ul>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap fl">
+    <div>
+      <div style="font-weight:800;color:var(--papier);font-size:14px">Infinity Digital Hub</div>
+      <div style="margin-top:4px" id="f-ville">Cameroun</div>
+    </div>
+    <div style="display:flex;gap:18px">
+      <a href="#services">Catalogue</a>
+      <a href="#commander">Commander</a>
+      <a href="#conditions">Conditions</a>
+      <a id="f-wa" href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="flottant" id="wa-flottant" href="#" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.02c-.25.69-1.44 1.32-1.99 1.36-.53.04-1.02.23-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.25-.28.55-.35.74-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.25.6.84 2.06.91 2.21.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.18 1.54 1.91 1.06.94 1.95 1.23 2.23 1.37.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.61.76 1.89.9.28.14.46.21.53.32.07.12.07.67-.18 1.35Z"/></svg>
+</a>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   CONFIG — C'EST ICI QUE VOUS MODIFIEZ TOUT
+
+   Chaque tarif s'écrit :   ["nom du pack", prix]
+   • prix 0                 → affiche « sur demande »
+   • ["nom", prix, "des"]   → affiche « dès 3 000 F »
+   ══════════════════════════════════════════════════════════ */
+const CONFIG = {
+
+  whatsapp: "237693003158",   // votre numéro, indicatif compris, SANS le +
+  ville:    "Cameroun",
+
+  operateurs: [
+    { nom:"Orange Money", numero:"693 00 31 58",
+      titulaire:"Djetheu Isaac Christ NGAMBOU",
+      code:"Composez <b>#150*1#</b> puis suivez « Transfert d'argent »." },
+    { nom:"MTN MoMo", numero:"653 50 87 91",
+      titulaire:"Marie Mbomban",
+      code:"Composez <b>*126#</b> puis suivez « Transfert d'argent »." }
+  ],
+
+  conditions: [
+    "Paiement avant le lancement de la commande.",
+    "Aucun mot de passe n'est demandé pour les recharges de jeux.",
+    "Vérifiez soigneusement votre identifiant avant de payer.",
+    "Les recharges livrées ne sont ni annulables ni remboursables.",
+    "Les abonnements sont activés officiellement sur le compte personnel du client.",
+    "Aucun compte piraté ou volé n'est proposé.",
+    "Les tarifs peuvent évoluer selon les fournisseurs et les taux de change.",
+    "Les vues, likes et abonnés simples ne sont pas des campagnes publicitaires ciblées.",
+    "Les publicités officielles sont disponibles séparément."
+  ],
+
+  catalogue: [
+
+    { icone:"📘", famille:"Facebook", quoi:"Vues, likes et abonnés", groupes:[
+      { nom:"Vues", offres:[
+        ["1 000 vues",500],["5 000 vues",2000],["10 000 vues",3500],["25 000 vues",7500],
+        ["50 000 vues",12500],["100 000 vues",22500],["250 000 vues",45000],
+        ["500 000 vues",80000],["1 000 000 vues",140000] ]},
+      { nom:"Likes", offres:[
+        ["100 likes",500],["500 likes",1500],["1 000 likes",2500],["2 500 likes",5500],
+        ["5 000 likes",10000],["10 000 likes",18000],["25 000 likes",40000],
+        ["50 000 likes",75000],["100 000 likes",140000] ]},
+      { nom:"Abonnés", offres:[
+        ["100 abonnés",1000],["500 abonnés",3500],["1 000 abonnés",6000],
+        ["2 500 abonnés",14000],["5 000 abonnés",26000],["10 000 abonnés",48000] ]}
+    ]},
+
+    { icone:"🎵", famille:"TikTok", quoi:"Vues, likes et abonnés", groupes:[
+      { nom:"Vues", offres:[
+        ["1 000 vues",500],["5 000 vues",1500],["10 000 vues",2500],["25 000 vues",5000],
+        ["50 000 vues",9000],["100 000 vues",16000],["250 000 vues",35000],
+        ["500 000 vues",60000],["1 000 000 vues",100000] ]},
+      { nom:"Likes", offres:[
+        ["100 likes",500],["500 likes",1000],["1 000 likes",1800],["2 500 likes",4000],
+        ["5 000 likes",7500],["10 000 likes",13000],["25 000 likes",30000],
+        ["50 000 likes",55000],["100 000 likes",100000] ]},
+      { nom:"Abonnés", offres:[
+        ["100 abonnés",1000],["500 abonnés",3500],["1 000 abonnés",6000],
+        ["2 500 abonnés",14000],["5 000 abonnés",26000],["10 000 abonnés",48000] ]}
+    ]},
+
+    { icone:"📸", famille:"Instagram", quoi:"Vues, likes et abonnés", groupes:[
+      { nom:"Vues", offres:[
+        ["1 000 vues",500],["5 000 vues",1500],["10 000 vues",2500],
+        ["25 000 vues",5000],["50 000 vues",9000],["100 000 vues",16000] ]},
+      { nom:"Likes", offres:[
+        ["100 likes",500],["500 likes",1000],["1 000 likes",1800],
+        ["2 500 likes",4000],["5 000 likes",7500],["10 000 likes",13000] ]},
+      { nom:"Abonnés", offres:[
+        ["100 abonnés",1000],["500 abonnés",3500],["1 000 abonnés",6000],
+        ["2 500 abonnés",14000],["5 000 abonnés",26000],["10 000 abonnés",48000] ]}
+    ]},
+
+    { icone:"▶️", famille:"YouTube", quoi:"Vues, likes et abonnés", groupes:[
+      { nom:"Vues", offres:[
+        ["1 000 vues",2000],["5 000 vues",8000],["10 000 vues",15000],
+        ["25 000 vues",35000],["50 000 vues",65000],["100 000 vues",120000] ]},
+      { nom:"Likes", offres:[
+        ["100 likes",500],["500 likes",1500],["1 000 likes",2500],
+        ["2 500 likes",5500],["5 000 likes",10000],["10 000 likes",18000] ]},
+      { nom:"Abonnés", offres:[
+        ["100 abonnés",2500],["500 abonnés",10000],["1 000 abonnés",18000],
+        ["2 500 abonnés",42000],["5 000 abonnés",80000],["10 000 abonnés",150000] ]}
+    ]},
+
+    { icone:"✈️", famille:"Telegram", quoi:"Membres et vues", groupes:[
+      { nom:"Membres", offres:[
+        ["100 membres",500],["500 membres",1500],["1 000 membres",2500],
+        ["5 000 membres",10000],["10 000 membres",18000],["25 000 membres",40000] ]},
+      { nom:"Vues", offres:[
+        ["1 000 vues",500],["5 000 vues",1500],["10 000 vues",2500],
+        ["25 000 vues",5000],["50 000 vues",9000],["100 000 vues",16000] ]}
+    ]},
+
+    { icone:"💬", famille:"Commentaires et partages", quoi:"Toutes plateformes", groupes:[
+      { nom:"Commentaires personnalisés", offres:[
+        ["10 commentaires",1500],["25 commentaires",3000],
+        ["50 commentaires",5500],["100 commentaires",10000] ]},
+      { nom:"Partages", offres:[
+        ["100 partages",500],["500 partages",2000],["1 000 partages",3500],
+        ["5 000 partages",15000],["10 000 partages",25000] ]}
+    ]},
+
+    { icone:"📺", famille:"Streaming et divertissement", quoi:"Abonnements activés sur votre compte", groupes:[
+      { nom:"Netflix — 1 mois", offres:[
+        ["Mobile",2500],["Basic",3500],["Standard HD",5500],["Premium 4K",7000] ]},
+      { nom:"Canal+ Cameroun — 1 mois", offres:[
+        ["ACCESS",5500],["ÉVASION",10500],["ACCESS+",15500],["TOUT CANAL+",28500] ]},
+      { nom:"Spotify Premium — 1 mois", offres:[
+        ["Étudiant",1500],["Individuel",2500],["Duo",3500],["Famille",4500] ]},
+      { nom:"Autres abonnements", offres:[
+        ["Amazon Prime Video — 1 mois",4000],["Crunchyroll Fan — 1 mois",5500],
+        ["Crunchyroll Mega Fan — 1 mois",7000],["YouTube Premium",0],["Apple Music",0] ]}
+    ]},
+
+    { icone:"🤖", famille:"IA et applications pro", quoi:"Abonnements mensuels", groupes:[
+      { nom:"Intelligence artificielle", offres:[
+        ["ChatGPT Go",5500],["ChatGPT Plus",13000],["Claude Pro",13000],["Google AI Pro — Gemini",13000] ]},
+      { nom:"Création et bureautique", offres:[
+        ["Canva Pro",8000,"des"],["CapCut Pro",8000,"des"],
+        ["Microsoft 365",8000,"des"],["Adobe Creative Cloud",0] ]}
+    ]},
+
+    { icone:"🎮", famille:"Free Fire", quoi:"Diamants et passes", groupes:[
+      { nom:"Diamants", offres:[
+        ["100 diamants",800],["310 diamants",2200],["520 diamants",3500],
+        ["1 060 diamants",6500],["2 180 diamants",12500],["5 600 diamants",30000] ]},
+      { nom:"Passes et objets", offres:[
+        ["Pass Booyah",0],["Carte hebdomadaire",0],["Carte mensuelle",0],["Skins et armes évolutives",0] ]}
+    ]},
+
+    { icone:"🎯", famille:"Call of Duty Mobile", quoi:"CP et contenus", groupes:[
+      { nom:"COD Points", offres:[
+        ["88 CP",1000],["160 CP",1500],["460 CP",3500],["960 CP",5500],
+        ["2 600 CP",15000],["5 400 CP",30000],["11 600 CP",70000] ]},
+      { nom:"Contenus", offres:[
+        ["Battle Pass",0],["Skins légendaires",0],["Armes mythiques",0],["Personnages et tirages",0] ]}
+    ]},
+
+    { icone:"🕹️", famille:"Autres jeux et cartes cadeaux", quoi:"Prix selon la quantité demandée", groupes:[
+      { nom:"Recharges de jeux", offres:[
+        ["PUBG Mobile — UC",0],["Mobile Legends — Diamonds",0],["eFootball — Coins",0],
+        ["FC Mobile — Points",0],["Roblox — Robux",0],["Fortnite — V-Bucks",0] ]},
+      { nom:"Cartes cadeaux", offres:[
+        ["PlayStation Gift Card",0],["Xbox Gift Card",0],
+        ["Steam Gift Card",0],["Google Play Gift Card",0] ]}
+    ]},
+
+    { icone:"📢", famille:"Publicité officielle", quoi:"Campagnes ciblées, gestion incluse", groupes:[
+      { nom:"Campagnes", offres:[
+        ["Publicité Facebook",3000,"des"],["Publicité Instagram",3000,"des"],
+        ["Publicité TikTok",5000,"des"],["Publicité WhatsApp",5000,"des"],
+        ["Publicité YouTube",10000,"des"] ]}
+    ]},
+
+    { icone:"🎨", famille:"Graphisme et services numériques", quoi:"Identité visuelle et documents", groupes:[
+      { nom:"Création", offres:[
+        ["Logo professionnel",5000,"des"],["Affiche publicitaire",2000,"des"],
+        ["Photo de profil professionnelle",2500],["Carte de visite",2000,"des"],
+        ["Montage vidéo",5000,"des"],["Retouche photo",1000,"des"] ]},
+      { nom:"Accompagnement", offres:[
+        ["Création de page professionnelle",5000],
+        ["Configuration WhatsApp Business",3000],
+        ["Création de CV professionnel",2500] ]}
+    ]}
+  ]
+};
+/* ══════════════ FIN DE LA CONFIG ══════════════ */
+
+
+const $ = (id) => document.getElementById(id);
+const fcfa = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const echappe = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Toutes les offres à plat */
+const OFFRES = [];
+CONFIG.catalogue.forEach((f, i) => f.groupes.forEach((g, j) => g.offres.forEach((o, k) => {
+  OFFRES.push({ id:i+"-"+j+"-"+k, fi:i, famille:f.famille, groupe:g.nom,
+                nom:o[0], prix:o[1], des:o[2] === "des" });
+})));
+
+function affichePrix(o){
+  if (o.prix === 0) return { txt:"sur demande", classe:"devis" };
+  return { txt:(o.des ? "dès " : "") + fcfa(o.prix) + " F", classe:"" };
+}
+
+/* ---------- Catalogue ---------- */
+function dessineCatalogue(filtre = ""){
+  const f = filtre.trim().toLowerCase();
+  let visibles = 0;
+
+  const html = CONFIG.catalogue.map((fam, i) => {
+    const familleMatch = fam.famille.toLowerCase().includes(f);
+    const groupes = fam.groupes.map((g, j) => {
+      const lignes = g.offres.map((o, k) => {
+        const texte = (fam.famille + " " + g.nom + " " + o[0]).toLowerCase();
+        if (f && !familleMatch && !texte.includes(f)) return "";
+        visibles++;
+        const p = affichePrix({ prix:o[1], des:o[2] === "des" });
+        return `<button class="offre" type="button" data-id="${i}-${j}-${k}">
+                  <span class="nom">${echappe(o[0])}</span>
+                  <span class="fil"></span>
+                  <span class="prix ${p.classe}">${p.txt}</span>
+                </button>`;
+      }).join("");
+      return lignes ? `<div class="groupe"><h4>${echappe(g.nom)}</h4>${lignes}</div>` : "";
+    }).join("");
+
+    if (!groupes) return "";
+    return `<details class="famille"${f ? " open" : ""}>
+      <summary>
+        <span class="ic">${fam.icone}</span>
+        <span><span class="nom-f">${echappe(fam.famille)}</span><span class="quoi">${echappe(fam.quoi)}</span></span>
+        <span class="chev">+</span>
+      </summary>
+      <div class="corps">${groupes}</div>
+    </details>`;
+  }).join("");
+
+  $("catalogue").innerHTML = html || `<div class="vide">Rien ne correspond à cette recherche. Écrivez-nous sur WhatsApp, on trouve.</div>`;
+  $("compteur").textContent = f ? visibles + " tarif" + (visibles > 1 ? "s" : "") + " trouvé" + (visibles > 1 ? "s" : "")
+                                : OFFRES.length + " tarifs disponibles";
+
+  document.querySelectorAll(".offre").forEach(b => {
+    b.addEventListener("click", () => choisir(b.dataset.id));
+  });
+}
+
+$("q").addEventListener("input", e => dessineCatalogue(e.target.value));
+
+/* ---------- Opérateurs et conditions ---------- */
+$("operateurs").innerHTML = CONFIG.operateurs.map(op => `
+  <div class="op">
+    <h4>${echappe(op.nom)}</h4>
+    <div class="num">${echappe(op.numero)}</div>
+    <div class="titulaire">${echappe(op.titulaire)}</div>
+    <div class="code">${op.code}</div>
+    <button class="copier" type="button" data-num="${echappe(op.numero)}">Copier le numéro</button>
+  </div>`).join("");
+
+document.querySelectorAll(".copier").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(b.dataset.num.replace(/\s/g, "")).then(() => {
+    const t = b.textContent; b.textContent = "Copié"; setTimeout(() => b.textContent = t, 1600);
+  });
+}));
+
+$("regles").innerHTML = CONFIG.conditions.map(c => `<li>${echappe(c)}</li>`).join("");
+
+/* ---------- Menus de commande ---------- */
+$("f-famille").innerHTML = CONFIG.catalogue
+  .map((f, i) => `<option value="${i}">${echappe(f.famille)}</option>`).join("");
+
+function remplirOffres(fi, idChoisi){
+  const f = CONFIG.catalogue[fi];
+  $("f-offre").innerHTML = f.groupes.map((g, j) => `
+    <optgroup label="${echappe(g.nom)}">
+      ${g.offres.map((o, k) => {
+        const p = affichePrix({ prix:o[1], des:o[2] === "des" });
+        return `<option value="${fi}-${j}-${k}">${echappe(o[0])} — ${p.txt}</option>`;
+      }).join("")}
+    </optgroup>`).join("");
+  if (idChoisi) $("f-offre").value = idChoisi;
+}
+
+function choisir(id){
+  const o = OFFRES.find(x => x.id === id);
+  if (!o) return;
+  $("f-famille").value = o.fi;
+  remplirOffres(o.fi, id);
+  maj();
+  $("commander").scrollIntoView({ behavior:"smooth" });
+}
+
+$("f-famille").addEventListener("change", () => { remplirOffres(+$("f-famille").value); maj(); });
+
+$("moins").onclick = () => { const q = $("f-qte"); q.value = Math.max(1, (+q.value || 1) - 1); maj(); };
+$("plus").onclick  = () => { const q = $("f-qte"); q.value = (+q.value || 1) + 1; maj(); };
+
+/* ---------- Référence ---------- */
+const REF = (() => {
+  const d = new Date();
+  return "IDH-" + String(d.getDate()).padStart(2,"0") + String(d.getMonth()+1).padStart(2,"0")
+       + "-" + Math.floor(100 + Math.random() * 900);
+})();
+
+/* ---------- Ticket + lien WhatsApp ---------- */
+function maj(){
+  const o = OFFRES.find(x => x.id === $("f-offre").value) || OFFRES[0];
+  const qte = Math.max(1, +$("f-qte").value || 1);
+  const surDemande = o.prix === 0;
+  const total = o.prix * qte;
+
+  $("t-famille").textContent = o.famille;
+  $("t-offre").textContent = o.nom;
+  $("t-qte").textContent = qte;
+  $("t-nom").textContent = $("f-nom").value.trim() || "—";
+
+  const bloc = $("t-bloc-total");
+  if (surDemande){
+    bloc.classList.add("petit");
+    bloc.innerHTML = "sur demande";
+  } else {
+    bloc.classList.remove("petit");
+    bloc.innerHTML = (o.des ? "dès " : "") + fcfa(total) + ' <span>FCFA</span>';
+  }
+
+  const l = [
+    "Bonjour Infinity Digital Hub,", "",
+    "Commande " + REF,
+    "Catégorie : " + o.famille,
+    "Offre : " + o.groupe + " — " + o.nom,
+    "Quantité : " + qte,
+    "Montant : " + (surDemande ? "à me communiquer" : (o.des ? "à partir de " : "") + fcfa(total) + " FCFA")
+  ];
+  const d = $("f-details").value.trim();
+  if (d) l.push("Précisions : " + d);
+  l.push("", "Nom : " + ($("f-nom").value.trim() || "—"),
+             "Numéro : " + ($("f-tel").value.trim() || "—"), "");
+  l.push(surDemande || o.des
+    ? "Merci de me confirmer le montant exact avant paiement."
+    : "J'ai effectué le paiement Mobile Money. Je joins la confirmation.");
+
+  $("envoyer").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(l.join("\n"));
+  $("envoyer").textContent = surDemande || o.des
+    ? "Demander le prix sur WhatsApp"
+    : "Payer puis envoyer sur WhatsApp";
+}
+
+["f-offre","f-qte","f-nom","f-tel","f-details"].forEach(id => {
+  $(id).addEventListener("input", maj);
+  $(id).addEventListener("change", maj);
+});
+
+/* ---------- Démarrage ---------- */
+$("f-ville").textContent = CONFIG.ville;
+const lienWa = "https://wa.me/" + CONFIG.whatsapp;
+$("wa-flottant").href = lienWa;
+$("f-wa").href = lienWa;
+
+dessineCatalogue();
+remplirOffres(0);
+maj();
+</script>
+</body>
+</html>
